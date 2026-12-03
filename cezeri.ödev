@@ -1,0 +1,151 @@
+
+
+import  matplotlib.pyplot as plt # Görselleştirme
+
+class Drone:
+    def __init__(self, id_num, x, y, color):
+        self.id_num = id_num
+        self.x = x
+        self.y = y
+        self.color = color
+
+
+class Swarm:
+     def __init__(self, number_of_drones):
+        self.drones = []
+
+     def drone_ekle(self, yeni_drone):
+         self.drones.append(yeni_drone)
+
+
+     def görselleştir(self, aktif_dronlar):
+         for drone in self.drones:
+          if drone.id_num in aktif_dronlar:
+                plt.scatter(drone.x, drone.y , s=100, color= drone.color)  
+
+     def change_formation(self, seçim, drone_id_listesi):
+            
+             if seçim == 1:
+
+              for drone in self.drones:
+                  if drone.id_num == drone_id_listesi[0]:
+                        drone.x = 20
+                        drone.y = 40
+             
+             for drone in self.drones:
+                  if drone.id_num == drone_id_listesi[1]:
+                        drone.x = 50
+                        drone.y = 80
+             for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[2]:
+                            drone.x = 80
+                            drone.y = 40
+
+                    
+
+             if seçim == 2:
+
+                for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[0]:
+                        drone.x = 20
+                        drone.y = 20
+                for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[1]:
+                        drone.x = 20
+                        drone.y = 80
+                for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[2]:
+                        drone.x = 80
+                        drone.y = 20
+                for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[3]:
+                        drone.x = 80
+                        drone.y = 80
+
+             if seçim == 3:
+
+                for drone in self.drones:
+                    if drone.id_num == drone_id_listesi[0]:
+                        drone.x = 50
+                        drone.y = 20
+                    elif drone.id_num == drone_id_listesi[1]:
+                        drone.x = 20
+                        drone.y = 50
+
+                    elif drone.id_num == drone_id_listesi[2]:
+                        drone.x = 50
+                        drone.y = 80
+                    elif drone.id_num == drone_id_listesi[3]:
+                        drone.x = 80
+                        drone.y = 50
+                    elif drone.id_num == drone_id_listesi[4]:
+                        drone.x = 50
+                        drone.y = 50
+
+                print("Tüm dronlar göreve gönderildi.")
+
+     def replace(self, id1, id2):
+
+         for drone in self.drones:
+                if drone.id_num == id1:
+                    d1 = drone
+                elif drone.id_num == id2:
+                    d2 = drone 
+         d1.x, d2.x = d2.x, d1.x
+         d1.y, d2.y = d2.y, d1.y
+     
+     
+         print(f"{id1} ve {id2} id numaralı dronların konumları değiştirldi.")
+
+         
+
+              
+         
+
+                
+
+
+
+benim_sürüm= Swarm(5)
+d1 = Drone (1, 30, 20, "blue")
+d2 = Drone (2, 30, 40, "red")
+d3 = Drone (3, 30, 60, "green")
+d4 = Drone (4, 30, 80, "yellow")
+d5 = Drone (5, 30, 100, "purple")
+
+
+benim_sürüm.drone_ekle(d1)
+benim_sürüm.drone_ekle(d2)
+benim_sürüm.drone_ekle(d3)
+benim_sürüm.drone_ekle(d4)
+benim_sürüm.drone_ekle(d5)
+
+seçim_input = input("Üçgen formasyonu için 1'e, Kare formasyonu için 2'ye ve yıldız formasyonu için 3'e basınız.")
+
+seçim_sayı = int(seçim_input)
+
+if seçim_sayı == 3:
+    drone_id_listesi = [1, 2, 3, 4, 5]
+
+else:
+  drone_seçim_input = input ("Göndereceğiniz dronlar için id numaralarını aralarında boşluk bırakarak giriniz.")
+  drone_id_listesi = [int(id_no) for id_no in drone_seçim_input.split()]
+
+
+benim_sürüm.change_formation(seçim_sayı, drone_id_listesi)
+
+
+
+
+
+değişim_input = input(" Konumlarını değiştireceğiniz dronların id numaralarını aralarında boşluk bırakarak giriniz.")
+değişim_id_listesi = [int(id_no) for id_no in değişim_input.split()]
+
+benim_sürüm.replace(değişim_id_listesi[0], değişim_id_listesi[1])
+
+benim_sürüm.görselleştir(drone_id_listesi)
+
+
+plt.title("Drone Sürü Konumu Güncel Durum")
+
+plt.show()
